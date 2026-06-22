@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="text-center max-w-3xl mx-auto my-16 space-y-4">
+    <h1 class="text-4xl md:text-6xl font-black tracking-tight text-slate-900 leading-tight">
+        Verified local experts, <br>
+        <span class="text-blue-600 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">right at your doorstep.</span>
+    </h1>
+    <p class="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto font-medium">
+        Skip the uncertainty. LocalHands connects you with community professionals vetted through structured, role-driven tracking.
+    </p>
+</div>
+
+<!-- Search Component -->
+<div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xl max-w-4xl mx-auto mb-16 relative z-10">
+    <form action="{% url 'job_feed' %}" method="get" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">What service do you need?</label>
+            <select name="category" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 font-medium text-slate-700">
+                <option value="">All Services</option>
+                {% for val, display in categories %}
+                    <option value="{{ val }}">{{ display }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Where (Location)?</label>
+            <select name="location" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 font-medium text-slate-700">
+                <option value="">All Cities</option>
+                <option value="Sialkot">Sialkot</option>
+                <option value="Daska">Daska</option>
+                <option value="Gujranwala">Gujranwala</option>
+            </select>
+        </div>
+
+        <div>
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition cursor-pointer shadow-md shadow-blue-100">
+                Find Opportunities
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Category Exploration Grid -->
+<div class="my-12">
+    <h2 class="text-2xl font-black text-slate-900 mb-6 text-center md:text-left">Explore Service Domains</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {% for val, display in categories %}
+        <a href="{% url 'job_feed' %}?category={{ val }}" class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition group text-left flex flex-col justify-between">
+            <div>
+                <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition p-2">{{ display }}</h3>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

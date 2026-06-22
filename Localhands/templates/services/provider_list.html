@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-8">
+    <a href="{% url 'home' %}" class="text-sm font-medium text-slate-500 hover:text-blue-600">&larr; Back to Categories</a>
+    <h1 class="text-3xl font-black text-slate-900 mt-2">Available Specialists</h1>
+    <p class="text-slate-600">Cross-referenced with regional registration archives for your peace of mind.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+    <div class="lg:col-span-2 space-y-4">
+        {% for pro in providers %}
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col sm:flex-row justify-between gap-6">
+            <div class="space-y-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="text-xl font-bold text-slate-900">{{ pro.name }}</h3>
+                    {% if pro.verified %}
+                    <span class="bg-emerald-50 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 border border-emerald-200">
+                        🛡️ Identity Verified
+                    </span>
+                    {% endif %}
+                </div>
+                <p class="text-sm text-slate-500 font-medium">📍 Based in {{ pro.location }}</p>
+                <p class="text-sm text-slate-600 leading-relaxed max-w-md">{{ pro.bio }}</p>
+                <div class="text-sm font-bold text-amber-600 flex items-center gap-1 pt-2">
+                    ⭐ {{ pro.rating }} <span class="text-slate-400 font-normal">(Real Customer Rating)</span>
+                </div>
+            </div>
+            
+            <div class="sm:text-right flex sm:flex-col justify-between sm:justify-center items-center sm:items-end gap-4 min-w-[140px] border-t sm:border-t-0 pt-4 sm:pt-0 border-slate-100">
+                <div>
+                    <span class="text-2xl font-black text-slate-900">${{ pro.rate }}</span>
+                    <span class="text-sm text-slate-500">/ hr</span>
+                </div>
+                <button onclick="alert('Booking flows will connect to database fields in the next phase!')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm py-2.5 px-4 rounded-xl transition cursor-pointer">
+                    Book Service
+                </button>
+            </div>
+        </div>
+        {% empty %}
+        <div class="bg-white text-center p-12 rounded-2xl border border-slate-200">
+            <p class="text-slate-500 font-medium">No active certified professionals match this exact query combo right now.</p>
+            <a href="{% url 'provider_list' %}" class="text-sm text-blue-600 font-bold underline mt-2 block">Clear search filters</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="bg-blue-50 border border-blue-200 p-6 rounded-2xl">
+        <h4 class="font-bold text-blue-900 text-lg mb-2">Why LocalHands guarantees trust?</h4>
+        <ul class="text-sm text-blue-800 space-y-3 font-medium">
+            <li>🛡️ Biometric document confirmation</li>
+            <li>💬 Un-editable consumer feedback strings</li>
+            <li>💸 Secured operational transaction layers</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
